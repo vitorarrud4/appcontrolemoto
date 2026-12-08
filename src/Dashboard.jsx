@@ -35,13 +35,13 @@ export default function Dashboard({ motos = [], caixaDisponivel = 0 }) {
   const totalInvestido = totalInvestidoEstoque + saldoCaixa;
 
   const retornoEsperado = motosEstoque.reduce((acc, m) => acc + extrairNumero(m.preco_venda), 0);
-  const lucroProjetado = retornoEsperado - totalInvestidoEstoque;
+  const lucroProjetado = retornoEsperado - totalInvestido;
 
   const patrimonioFipe = motosEstoque.reduce((acc, m) => {
     return acc + extrairNumero(m.fipe || m.preco_fipe || m.valor_fipe);
   }, 0);
 
-  const roi = totalInvestidoEstoque > 0 ? ((lucroProjetado / totalInvestidoEstoque) * 100).toFixed(1) : 0;
+  const roi = totalInvestido > 0 ? ((lucroProjetado / totalInvestido) * 100).toFixed(1) : 0;
   const lucroMedio = motosEstoque.length > 0 ? lucroProjetado / motosEstoque.length : 0;
 
   const formatarMoeda = (valor) =>
